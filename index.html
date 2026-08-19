@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李冲 - 软件测试工程师简历</title>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    background:#f0f2f5;color:#2c3e50;line-height:1.6;font-size:14px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    width:100%;max-width:1600px;margin:30px auto;background:#fff;
+    box-shadow:0 4px 24px rgba(0,0,0,.1);border-radius:8px;overflow:hidden;
+  }
+
+  /* ===== 入场与过渡动画 ===== */
+  html{scroll-behavior:smooth}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  @keyframes gradientFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .js .reveal{opacity:0;transform:translateY(28px);will-change:opacity,transform;
+    transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+  .js .reveal.in{opacity:1;transform:none}
+  .header{background-size:200% 200%;animation:gradientFlow 15s ease infinite}
+  .section:hover .section-title .icon{transform:translateY(-2px) rotate(-6deg) scale(1.08);box-shadow:0 4px 14px rgba(15,52,96,.28)}
+  .cert-slide img{transition:transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s}
+  .cert-slide .img-box:hover img{transform:scale(1.025)}
+  .skill-card,.proj-item,.extra-card{transition:box-shadow .25s,transform .25s}
+
+  /* ===== Header ===== */
+  .header{
+    background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);
+    color:#fff;padding:36px 40px 30px;position:relative;
+  }
+  .header::after{
+    content:"";position:absolute;bottom:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,#e94560,#0f3460);
+  }
+  .header-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px}
+  .header-left h1{font-size:30px;font-weight:800;letter-spacing:2px;margin-bottom:6px}
+  .header-left .subtitle{font-size:16px;color:#a0aec0;font-weight:500}
+  .header-left .tagline{
+    font-size:13px;color:#e94560;margin-top:8px;font-weight:600;
+    display:inline-block;padding:3px 12px;border:1px solid rgba(233,69,96,.4);border-radius:20px;
+  }
+  .header-right{text-align:right;font-size:13px;color:#a0aec0;line-height:1.9}
+  .header-right a{color:#a0aec0;text-decoration:none;transition:color .2s}
+  .header-right a:hover{color:#e94560}
+  .header-right .contact-item{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+
+  /* ===== Body ===== */
+  .body{padding:28px 40px 36px}
+
+  /* Section */
+  .section{margin-bottom:26px}
+  .section-title{
+    display:flex;align-items:center;gap:10px;
+    font-size:17px;font-weight:800;color:#1a1a2e;
+    padding-bottom:8px;border-bottom:2px solid #eef0f4;margin-bottom:14px;
+  }
+  .section-title .icon{
+    width:28px;height:28px;border-radius:7px;
+    background:linear-gradient(135deg,#0f3460,#16213e);
+    color:#fff;display:grid;place-items:center;font-size:14px;flex-shrink:0;
+  }
+  .section-title .en{font-size:12px;color:#a0aec0;font-weight:500;margin-left:auto;letter-spacing:.5px}
+
+  /* Personal Summary */
+  .summary-box{
+    background:linear-gradient(135deg,#f8f9fc,#eef2f8);
+    border-left:3px solid #0f3460;border-radius:0 8px 8px 0;
+    padding:16px 20px;font-size:13.5px;color:#4a5568;line-height:1.8;
+  }
+  .summary-box strong{color:#1a1a2e}
+
+  /* Skills Grid */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .skill-card{
+    background:#f8f9fc;border:1px solid #eef0f4;border-radius:8px;padding:14px 16px;
+    transition:box-shadow .2s,transform .2s;
+  }
+  .skill-card:hover{box-shadow:0 4px 14px rgba(15,52,96,.1);transform:translateY(-2px)}
+  .skill-card .sk-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .skill-card .sk-dot{width:8px;height:8px;border-radius:50%;background:#0f3460;flex-shrink:0}
+  .skill-card .sk-title{font-size:14px;font-weight:700;color:#1a1a2e}
+  .skill-card .sk-tags{display:flex;flex-wrap:wrap;gap:5px}
+  .skill-card .sk-tag{
+    font-size:11.5px;padding:2px 8px;border-radius:4px;
+    background:#eef2f8;color:#4a5568;border:1px solid #e2e8f0;
+  }
+  .skill-card .sk-tag.hot{background:#fff5f5;color:#e94560;border-color:#fed7d7}
+
+  /* Experience */
+  .exp-item{margin-bottom:20px;position:relative;padding-left:22px}
+  .exp-item::before{
+    content:"";position:absolute;left:0;top:6px;width:10px;height:10px;
+    border-radius:50%;background:#0f3460;border:2px solid #fff;
+    box-shadow:0 0 0 2px #0f3460;
+  }
+  .exp-item::after{
+    content:"";position:absolute;left:4px;top:20px;bottom:-8px;width:2px;
+    background:#eef0f4;
+  }
+  .exp-item:last-child::after{display:none}
+  .exp-header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+  .exp-role{font-size:15px;font-weight:700;color:#1a1a2e}
+  .exp-role .company{color:#0f3460}
+  .exp-date{font-size:12px;color:#a0aec0;font-weight:600;white-space:nowrap}
+  .exp-sub{font-size:12.5px;color:#718096;margin-bottom:8px}
+  .exp-sub .badge{
+    display:inline-block;padding:1px 7px;border-radius:3px;font-size:11px;
+    background:#0f3460;color:#fff;margin-left:6px;
+  }
+  .exp-bullets{list-style:none;padding-left:0}
+  .exp-bullets li{
+    font-size:13px;color:#4a5568;line-height:1.7;padding-left:16px;position:relative;margin-bottom:3px;
+  }
+  .exp-bullets li::before{
+    content:"";position:absolute;left:0;top:9px;width:5px;height:5px;
+    border-radius:50%;background:#e94560;
+  }
+  .exp-bullets li strong{color:#1a1a2e;font-weight:600}
+  .exp-metrics{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;
+  }
+  .exp-metric{
+    background:#f0f4ff;border:1px solid #d6e0ff;border-radius:6px;
+    padding:4px 10px;font-size:12px;color:#0f3460;font-weight:600;
+  }
+  .exp-metric .num{color:#e94560;font-weight:800;font-size:13px}
+
+  /* Projects */
+  .proj-item{
+    border:1px solid #eef0f4;border-radius:10px;padding:16px 18px;margin-bottom:14px;
+    transition:box-shadow .2s;position:relative;overflow:hidden;
+  }
+  .proj-item::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,#e94560,#0f3460);
+  }
+  .proj-item:hover{box-shadow:0 4px 18px rgba(15,52,96,.1)}
+  .proj-header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+  .proj-name{font-size:15px;font-weight:700;color:#1a1a2e}
+  .proj-name .role-tag{
+    font-size:11px;padding:2px 8px;border-radius:4px;
+    background:#f0f4ff;color:#0f3460;margin-left:8px;font-weight:600;vertical-align:middle;
+  }
+  .proj-date{font-size:12px;color:#a0aec0;font-weight:600}
+  .proj-desc{font-size:13px;color:#718096;margin-bottom:8px;line-height:1.6}
+  .proj-bullets{list-style:none;padding-left:0}
+  .proj-bullets li{
+    font-size:12.5px;color:#4a5568;line-height:1.7;padding-left:14px;position:relative;margin-bottom:2px;
+  }
+  .proj-bullets li::before{
+    content:"";position:absolute;left:0;top:9px;width:4px;height:4px;
+    border-radius:50%;background:#0f3460;
+  }
+  .proj-bullets li strong{color:#1a1a2e;font-weight:600}
+  .proj-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+  .proj-tags .tag{
+    font-size:11px;padding:2px 7px;border-radius:3px;
+    background:#f0f4ff;color:#0f3460;font-weight:500;
+  }
+
+  /* Education */
+  .edu-box{
+    display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;
+  }
+  .edu-left .school{font-size:15px;font-weight:700;color:#1a1a2e}
+  .edu-left .major{font-size:13px;color:#4a5568;margin-top:2px}
+  .edu-left .highlights{font-size:12.5px;color:#718096;margin-top:6px}
+  .edu-right{text-align:right;font-size:12.5px;color:#a0aec0}
+
+  /* Extras */
+  .extras-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .extra-card{
+    background:#f8f9fc;border:1px solid #eef0f4;border-radius:8px;padding:14px 16px;
+  }
+  .extra-card .ex-title{
+    font-size:13px;font-weight:700;color:#1a1a2e;margin-bottom:8px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .extra-card .ex-title .dot{width:6px;height:6px;border-radius:50%;background:#e94560}
+  .extra-card ul{list-style:none;padding:0}
+  .extra-card li{font-size:12.5px;color:#4a5568;padding:3px 0;padding-left:12px;position:relative}
+  .extra-card li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:#0f3460}
+  .extra-card li strong{color:#1a1a2e}
+
+  /* ===== 荣誉证书轮播图 ===== */
+  .cert-section{margin-bottom:26px}
+  .cert-carousel{max-width:100%}
+  .cert-viewport{position:relative;overflow:hidden;border-radius:10px;
+    border:1px solid #eef0f4;box-shadow:0 4px 18px rgba(15,52,96,.1);background:#fff}
+  .cert-track{display:flex;transition:transform .55s cubic-bezier(.22,.61,.36,1)}
+  .cert-slide{min-width:100%;display:flex;flex-direction:column}
+  .cert-slide .img-box{background:#fff;display:grid;place-items:center;cursor:zoom-in;padding:14px}
+  .cert-slide img{max-width:100%;max-height:460px;object-fit:contain;display:block;
+    border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+  .cert-slide .cap{padding:14px 18px;text-align:center;font-size:14px;font-weight:600;color:#4a5568;
+    border-top:1px solid #eef0f4}
+  .cert-nav{position:absolute;top:calc(50% - 26px);transform:translateY(-50%);z-index:3;
+    width:42px;height:42px;border-radius:50%;border:1px solid #eef0f4;
+    background:rgba(255,255,255,.9);color:#0f3460;font-size:20px;cursor:pointer;
+    display:grid;place-items:center;box-shadow:0 4px 14px rgba(15,52,96,.15);transition:.2s}
+  .cert-nav:hover{border-color:#e94560;color:#e94560;transform:translateY(-50%) scale(1.06)}
+  .cert-nav.prev{left:12px}
+  .cert-nav.next{right:12px}
+  .cert-dots{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .cert-dots .dot{width:9px;height:9px;border-radius:50%;border:none;cursor:pointer;
+    background:#d6dcea;transition:.25s;padding:0}
+  .cert-dots .dot.active{background:#0f3460;width:24px;border-radius:6px}
+  .cert-counter{text-align:center;color:#a0aec0;font-size:13px;margin-top:10px}
+
+  /* lightbox */
+  .cert-lightbox{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;
+    background:rgba(12,16,32,.86);backdrop-filter:blur(4px);cursor:zoom-out;padding:30px}
+  .cert-lightbox.open{display:flex}
+  .cert-lightbox img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:10px;
+    box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .cert-lightbox .lb-close{position:absolute;top:18px;right:22px;color:#fff;font-size:30px;cursor:pointer;
+    background:none;border:none;line-height:1}
+
+  /* Print */
+  @media print{
+    body{background:#fff;font-size:12px}
+    .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
+    .header{animation:none!important}
+    .page{box-shadow:none;margin:0;max-width:100%;border-radius:0}
+    .header{padding:24px 30px 20px}
+    .body{padding:20px 30px}
+    .skill-card:hover,.proj-item:hover{box-shadow:none;transform:none}
+    .cert-viewport{overflow:visible;border:none;box-shadow:none}
+    .cert-track{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;transform:none!important}
+    .cert-slide{min-width:auto;border:1px solid #eef0f4;border-radius:6px;overflow:hidden}
+    .cert-slide .img-box{padding:6px}
+    .cert-slide img{max-height:200px}
+    .cert-nav,.cert-dots,.cert-counter,.cert-lightbox{display:none!important}
+  }
+  @media(max-width:680px){
+    .skills-grid,.extras-grid{grid-template-columns:1fr}
+    .header-top{flex-direction:column}
+    .header-right{text-align:left}
+    .header-right .contact-item{justify-content:flex-start}
+    .body{padding:20px}
+    .header{padding:24px 20px}
+    .page{margin:0}
+    .cert-slide img{max-height:300px}
+  }
+  @media(min-width:1100px){
+    .skills-grid,.extras-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(min-width:1500px){
+    .body{padding:32px 56px 40px}
+    .header{padding:40px 56px 34px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ==================== HEADER ==================== -->
+<div class="header">
+  <div class="header-top">
+    <div class="header-left">
+      <h1>李 冲</h1>
+      <div class="subtitle">软件测试工程师 · 测试开发方向（SDET）</div>
+      <div class="tagline">Python自动化测试 · 代码质量工程 · 全栈开发背景 · 3篇SCI/2项专利</div>
+    </div>
+    <div class="header-right">
+      <div class="contact-item">chongli@stu.xupt.edu.cn</div>
+      <div class="contact-item">15769285219</div>
+      <div class="contact-item">github.com/ChongLixupt</div>
+      <div class="contact-item">西安 · 长安区</div>
+      <div class="contact-item">男 / 2001 / 中共党员</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== BODY ==================== -->
+<div class="body">
+
+  <!-- ===== 个人简介 ===== -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon">i</div>
+      个人简介
+      <span class="en">Profile</span>
+    </div>
+    <div class="summary-box">
+      西安邮电大学软件工程本硕连读（2027届），目标岗位<strong>软件测试/测试开发工程师（SDET）</strong>。具备扎实的软件工程功底与质量保障意识，在多个从0到1的AI产品与企业级项目中独立搭建自动化测试与质量门禁体系：以 <strong>pytest + pytest-cov</strong> 构建单元/接口测试与覆盖率报告，以 <strong>Pylint / Radon / mypy / SonarQube</strong> 落实静态代码质量分析。在实习企业级项目中设计 NL2SQL「语法+执行+回显」多轮校验流水线，保障核心模块正确率（简单<strong>95%</strong>/复杂<strong>90%</strong>），并通过50题实验将检索质量 Precision@5 提升至 <strong>0.82</strong>。熟悉 Python/TypeScript 全栈开发与 FastAPI 接口开发，能从白盒视角理解系统、设计高覆盖测试用例与边界场景。发表 SCI 一区论文1篇（学生一作）、国家发明专利2项，兼具「开发能力+质量思维」的测开复合素养。
+    </div>
+  </div>
+
+  <!-- ===== 核心技能 ===== -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon">S</div>
+      核心技能
+      <span class="en">Core Skills</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="sk-head">
+          <div class="sk-dot" style="background:#e94560"></div>
+          <div class="sk-title">测试与质量保障</div>
+        </div>
+        <div class="sk-tags">
+          <span class="sk-tag hot">自动化测试框架</span>
+          <span class="sk-tag hot">单元/接口测试</span>
+          <span class="sk-tag">测试用例设计</span>
+          <span class="sk-tag">代码审查</span>
+          <span class="sk-tag">缺陷管理</span>
+          <span class="sk-tag">覆盖率报告</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head">
+          <div class="sk-dot" style="background:#0f3460"></div>
+          <div class="sk-title">静态分析与质量门禁</div>
+        </div>
+        <div class="sk-tags">
+          <span class="sk-tag hot">Pylint</span>
+          <span class="sk-tag hot">Radon(复杂度)</span>
+          <span class="sk-tag">mypy类型检查</span>
+          <span class="sk-tag">SonarQube</span>
+          <span class="sk-tag">Pydantic</span>
+          <span class="sk-tag">QA Gate</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head">
+          <div class="sk-dot" style="background:#0f3460"></div>
+          <div class="sk-title">开发与工程化（白盒/测开）</div>
+        </div>
+        <div class="sk-tags">
+          <span class="sk-tag hot">Python(主力)</span>
+          <span class="sk-tag">TypeScript</span>
+          <span class="sk-tag">FastAPI/Flask</span>
+          <span class="sk-tag">React/Vue3</span>
+          <span class="sk-tag">Git/GitHub Actions</span>
+          <span class="sk-tag">Docker</span>
+          <span class="sk-tag">Linux</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head">
+          <div class="sk-dot" style="background:#0f3460"></div>
+          <div class="sk-title">数据库与测试工具</div>
+        </div>
+        <div class="sk-tags">
+          <span class="sk-tag hot">SQL/PostgreSQL</span>
+          <span class="sk-tag">Neo4j</span>
+          <span class="sk-tag">接口调试(REST)</span>
+          <span class="sk-tag">日志分析</span>
+          <span class="sk-tag">JMeter性能测试</span>
+          <span class="sk-tag">需求/设计文档阅读</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 工作经历 ===== -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon">W</div>
+      工作经历
+      <span class="en">Work Experience</span>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-role">大模型应用开发实习生 <span class="company">| 西安交大SOC设计中心</span></div>
+        <div class="exp-date">2026.06 – 至今</div>
+      </div>
+      <div class="exp-sub">AI+构网型光储一体化智能运维系统（AI-OM-Real）<span class="badge">企业级项目</span></div>
+      <ul class="exp-bullets">
+        <li><strong>核心模块质量保障</strong>：设计并实现 NL2SQL「语法校验→执行校验→结果回显」多轮校验流水线，覆盖空查询、复杂嵌套、越权访问等边界与异常场景，简单查询准确率<strong>95%</strong>、复杂查询<strong>90%</strong></li>
+        <li><strong>接口与健壮性</strong>：基于 FastAPI 定义统一响应体与错误码规范，编写接口自测用例覆盖正常/异常/边界，降低模块联调缺陷率</li>
+        <li><strong>数据质量与检索调优</strong>：构建「精确→语义→图谱→LLM」四级检索体系，经50题实验确定相似度阈值0.7（Precision@5≈0.82），以量化指标保障检索质量</li>
+        <li><strong>自动化报告与断言</strong>：设计日报/周报/月报自动生成模块，内嵌异常检测与阈值告警断言，替代人工核对，形成「需求→实现→校验→报告」质量闭环</li>
+      </ul>
+      <div class="exp-metrics">
+        <div class="exp-metric"><span class="num">95%</span> 简单查询准确率</div>
+        <div class="exp-metric"><span class="num">90%</span> 复杂查询准确率</div>
+        <div class="exp-metric"><span class="num">0.82</span> 检索Precision@5</div>
+        <div class="exp-metric"><span class="num">4级</span> 检索体系</div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-role">独立AI产品开发者 <span class="company">| 个人项目</span></div>
+        <div class="exp-date">2025.03 – 至今</div>
+      </div>
+      <div class="exp-sub">多个AI产品从0到1独立开发，均已上线<span class="badge">已上线</span></div>
+      <ul class="exp-bullets">
+        <li><strong>测试体系建设</strong>：为每个AI产品搭建 pytest 单元/接口测试 + pytest-cov HTML覆盖率报告，结合 Pylint/Radon 静态分析与 mypy 类型检查，形成提交前质量门禁（SonarQube 评分由 52 提升至 78，达 B 级以上）</li>
+        <li><strong>代码审查实践</strong>：设计「代码审查 Agent」自动检测代码复杂度、风格与潜在缺陷并输出改进项；同时建立人工 Code Review 规范，提升评审一致性</li>
+        <li><strong>全流程质量闭环</strong>：独立完成需求→设计→实现→测试→部署→迭代，4个产品已上线，覆盖 Web/移动端多场景验证</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== 项目经验 ===== -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon">P</div>
+      项目经验
+      <span class="en">Software Testing / QA Projects</span>
+    </div>
+
+    <!-- Project 1 -->
+    <div class="proj-item">
+      <div class="proj-header">
+        <div class="proj-name">AI编程学习系统 v2.0 <span class="role-tag">独立产品 · 测试主战场</span></div>
+        <div class="proj-date">2025.03 – 至今</div>
+      </div>
+      <div class="proj-desc">面向编程学习者的智能教学平台，构建"引导式学习+能力评估+个性化反馈"体系；是本人自动化测试与质量工程实践最完整的项目</div>
+      <ul class="proj-bullets">
+        <li><strong>自动化测试框架</strong>：基于 pytest + pytest-cov 搭建单元/接口测试并生成 HTML 覆盖率报告，核心模块覆盖率≥60%，断言覆盖正常/异常/边界</li>
+        <li><strong>静态分析与质量门禁</strong>：引入 Pylint（规范）、Radon（圈复杂度）、mypy（类型检查）、Pydantic（数据校验），SonarQube 评分由 52 提升至 78，可维护性指数≥70</li>
+        <li><strong>代码审查智能体</strong>：设计 Code Review Agent 自动评估代码质量/复杂度/风格并给出改进项，提升评审效率与一致性</li>
+        <li><strong>多轮校验与边界覆盖</strong>：RAG 三层兜底（阈值过滤→Prompt约束→Query改写）抑制幻觉；针对低相关性/无结果/越界输入设计校验与降级逻辑</li>
+        <li><strong>测试设计量化</strong>：通过 50 道测试题验证问答准确率>85%，以 Precision@K≥0.80 为检索质量基线（实测 0.82）</li>
+      </ul>
+      <div class="proj-tags">
+        <span class="tag">pytest</span>
+        <span class="tag">pytest-cov</span>
+        <span class="tag">Pylint</span>
+        <span class="tag">Radon</span>
+        <span class="tag">mypy</span>
+        <span class="tag">SonarQube</span>
+        <span class="tag">Pydantic</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">已上线</span>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="proj-item">
+      <div class="proj-header">
+        <div class="proj-name">智能扫码点餐管理系统 <span class="role-tag">独立产品</span></div>
+        <div class="proj-date">2026.03 – 2026.05</div>
+      </div>
+      <div class="proj-desc">面向中小餐厅的扫码点餐方案，集成智谱GLM实现AI点餐助手；覆盖顾客端+管理端+AI助手三端功能验证</div>
+      <ul class="proj-bullets">
+        <li><strong>三端功能验证</strong>：编写功能测试用例覆盖扫码点餐流程、订单状态流转（待支付→已支付→完成/取消）、权限与菜品上下架等核心场景</li>
+        <li><strong>接口与状态测试</strong>：基于 React 19 + TypeScript + Vite，对组件渲染、状态管理（localStorage持久化）、表单校验进行验证；模拟离线/刷新/重复提交等异常路径</li>
+        <li><strong>跨端兼容性</strong>：Web + 移动端（Capacitor）多端功能与样式验证，Vercel 自动部署冒烟测试</li>
+      </ul>
+      <div class="proj-tags">
+        <span class="tag">React 19</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">功能测试</span>
+        <span class="tag">接口测试</span>
+        <span class="tag">跨端验证</span>
+        <span class="tag">已上线</span>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="proj-item">
+      <div class="proj-header">
+        <div class="proj-name">AI+构网型光储一体化智能运维系统 <span class="role-tag">企业级</span></div>
+        <div class="proj-date">2026.06 – 至今</div>
+      </div>
+      <div class="proj-desc">面向青海499.82MW光储基地的智能运维系统，"大模型+领域小模型"协同架构，涵盖智能问答/NL2SQL/自动报告/知识图谱（详见工作经历）</div>
+      <ul class="proj-bullets">
+        <li><strong>多轮校验保障正确性</strong>：NL2SQL「语法+执行+回显」三层校验，覆盖边界与越权场景，简单 95% / 复杂 90%</li>
+        <li><strong>数据质量度量</strong>：四级检索体系 + 相似度阈值调优，Precision@5≈0.82</li>
+        <li><strong>企业级质量闭环</strong>：参与模块联调、回归验证与自动化报告断言，建立可追溯的质量流程</li>
+      </ul>
+      <div class="proj-tags">
+        <span class="tag">LangGraph</span>
+        <span class="tag">NL2SQL</span>
+        <span class="tag">多轮校验</span>
+        <span class="tag">SonarQube</span>
+        <span class="tag">Vue3</span>
+        <span class="tag">ECharts</span>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="proj-item">
+      <div class="proj-header">
+        <div class="proj-name">SCI论文智能生成与润色系统 <span class="role-tag">独立产品</span></div>
+        <div class="proj-date">2026.01 – 至今</div>
+      </div>
+      <div class="proj-desc">输入标题与创新点即可检索真实学术文献并分章节生成符合SCI标准的论文；解决"文献检索繁琐+格式不规范"痛点</div>
+      <ul class="proj-bullets">
+        <li><strong>防幻觉校验</strong>：强制引用真实文献（Semantic Scholar API），无检索结果时明确告知，引用可溯源；校验生成内容与检索证据一致性</li>
+        <li><strong>检索质量保障</strong>：RAG 向量检索经阈值过滤与回退策略，保障引用准确性与相关性</li>
+        <li><strong>Prompt 工程质量</strong>：结构化模板约束输出格式与引用规范，减少格式类缺陷</li>
+      </ul>
+      <div class="proj-tags">
+        <span class="tag">LangGraph</span>
+        <span class="tag">RAG</span>
+        <span class="tag">Semantic Scholar</span>
+        <span class="tag">引用校验</span>
+        <span class="tag">已上线</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 教育背景 ===== -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon">E</div>
+      教育背景
+      <span class="en">Education</span>
+    </div>
+    <div class="edu-box">
+      <div class="edu-left">
+        <div class="school">西安邮电大学</div>
+        <div class="major">软件工程（本硕连读）</div>
+        <div class="highlights">研究方向：强化学习多智能体决策建模、边缘联邦学习、AI赋能教育；工程实践主线覆盖单元测试/集成测试/E2E/性能测试全流程与代码质量保障</div>
+      </div>
+      <div class="edu-right">
+        <div>2020.09 – 2027.06</div>
+        <div style="margin-top:4px">中共党员</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 加分项 ===== -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon">+</div>
+      加分项
+      <span class="en">Bonus</span>
+    </div>
+    <div class="extras-grid">
+      <div class="extra-card">
+        <div class="ex-title"><div class="dot"></div>学术成果</div>
+        <ul>
+          <li><strong>SCI一区论文1篇</strong>（学生一作，已见刊），另2篇在投</li>
+          <li><strong>国家发明专利2项</strong>（均已授权）：《基于多任务动态膜结构的计算任务卸载》《面向异构边缘计算的个性化联邦双膜约束多目标优化方法》</li>
+          <li>校级创新基金立项：基于强化学习与图神经网络驱动的无人机集群协同决策研究</li>
+          <li>院级科技立项：基于张量网络与深度强化学习的边缘计算资源多目标协同优化</li>
+        </ul>
+      </div>
+      <div class="extra-card">
+        <div class="ex-title"><div class="dot"></div>竞赛与荣誉</div>
+        <ul>
+          <li>全国大学生数学建模竞赛 <strong>全国三等奖</strong></li>
+          <li>"挑战杯"大学生课外学术科技作品竞赛 校二等奖</li>
+          <li>2024/2025学年研究生<strong>二等奖学金</strong>（连续两年）</li>
+          <li>校级优秀共产党员、优秀共青团干部</li>
+          <li>暑期"三下乡"社会实践 先进个人</li>
+        </ul>
+      </div>
+      <div class="extra-card">
+        <div class="ex-title"><div class="dot"></div>技术影响力</div>
+        <ul>
+          <li>运营公众号「智能体研习社」，撰写Harness Engineering、AgentScope等技术深度文章</li>
+          <li>GitHub开源多个AI项目，Hugging Face在线Demo部署</li>
+          <li>CSDN博客（西邮彭于晏），分享AI工程化实践经验，访问量<strong>25万+</strong></li>
+        </ul>
+      </div>
+      <div class="extra-card">
+        <div class="ex-title"><div class="dot"></div>综合能力</div>
+        <ul>
+          <li>党支部书记经历：统筹支部党建，累计培养发展对象<strong>77名</strong>，具备团队管理与组织协调能力</li>
+          <li>CET-4、普通话二级甲等</li>
+          <li>测试思维：擅长从边界/异常/可测性视角分析系统，多智能体经验可迁移至测试调度与Agent化测试</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 荣誉证书轮播 ===== -->
+  <div class="section cert-section">
+    <div class="section-title">
+      <div class="icon" style="background:linear-gradient(135deg,#e94560,#0f3460)">★</div>
+      荣誉证书
+      <span class="en">Certificates</span>
+    </div>
+    <div class="cert-carousel" id="certCarousel">
+      <div class="cert-viewport">
+        <div class="cert-track" id="certTrack"></div>
+        <button class="cert-nav prev" id="certPrev" aria-label="上一张">‹</button>
+        <button class="cert-nav next" id="certNext" aria-label="下一张">›</button>
+      </div>
+      <div class="cert-dots" id="certDots"></div>
+      <div class="cert-counter" id="certCounter"></div>
+    </div>
+  </div>
+
+  <!-- 证书灯箱 -->
+  <div class="cert-lightbox" id="certLightbox">
+    <button class="lb-close" id="certLbClose" aria-label="关闭">×</button>
+    <img id="certLbImg" src="" alt="证书大图" />
+  </div>
+
+</div>
+</div>
+
+<script>
+/* =================== 荣誉证书轮播 =================== */
+const CERTS = [
+  { src: "证书/论文.png", caption: "SCI 中科院一区论文发表（学生一作）" },
+  { src: "证书/数模证书.png", caption: "全国大学生数学建模竞赛 · 全国三等奖" },
+  { src: "证书/数模校赛证书.jpg", caption: "全国大学生数学建模竞赛 · 校赛奖" },
+  { src: "证书/挑战杯校赛证书.jpg", caption: "“挑战杯”大学生课外学术科技作品竞赛 · 校赛奖" },
+  { src: "证书/立项证书.jpg", caption: "校级创新基金立项证书" },
+  { src: "证书/2024年奖学金证书.jpg", caption: "2024 学年研究生二等奖学金" },
+  { src: "证书/2025年二等奖学金证书.jpg", caption: "2025 学年研究生二等奖学金" },
+  { src: "证书/三等奖学金证书.jpg", caption: "本科校三等奖学金" },
+  { src: "证书/三下乡优秀个人证书.jpg", caption: "暑期“三下乡”社会实践 · 先进个人" },
+  { src: "证书/2022年优秀团员证书.png", caption: "2022 年优秀共青团员" },
+  { src: "证书/2023年优秀班干部.jpg", caption: "2023 年优秀班干部" },
+  { src: "证书/2024年优秀团干部.jpg", caption: "2024 年优秀共青团干部" },
+  { src: "证书/优秀团干部证书.jpg", caption: "优秀共青团干部" },
+  { src: "证书/优秀党员证书.jpg", caption: "校级优秀共产党员" },
+  { src: "证书/宣传部部长聘书.jpg", caption: "党员工作站宣传部部长聘书" },
+  { src: "证书/中科创达暑期培训证书.jpg", caption: "中科创达暑期实训培训证书" }
+];
+(function(){
+  const track = document.getElementById("certTrack");
+  const dots = document.getElementById("certDots");
+  const counter = document.getElementById("certCounter");
+  if(!track) return;
+  let cur = 0, timer = null;
+  CERTS.forEach((c,i)=>{
+    const slide = document.createElement("div");
+    slide.className = "cert-slide";
+    const box = document.createElement("div");
+    box.className = "img-box";
+    const img = document.createElement("img");
+    img.src = c.src; img.alt = c.caption || ("证书 "+(i+1)); img.loading = "eager";
+    img.addEventListener("click", ()=>openCertLightbox(c.src));
+    box.appendChild(img);
+    slide.appendChild(box);
+    const cap = document.createElement("div");
+    cap.className = "cap";
+    cap.textContent = c.caption || "";
+    slide.appendChild(cap);
+    track.appendChild(slide);
+    const d = document.createElement("button");
+    d.className = "dot" + (i===0?" active":"");
+    d.setAttribute("aria-label","第 "+(i+1)+" 张");
+    d.addEventListener("click", ()=>go(i,true));
+    dots.appendChild(d);
+  });
+  function render(){ track.style.transform = "translateX(-"+(cur*100)+"%)"; [].slice.call(dots.children).forEach((d,i)=>d.classList.toggle("active", i===cur)); counter.textContent = (cur+1)+" / "+CERTS.length; }
+  function go(i,manual){ cur = (i+CERTS.length)%CERTS.length; render(); if(manual) restart(); }
+  function next(){ go(cur+1); }
+  function prev(){ go(cur-1); }
+  function start(){ if(CERTS.length>1) timer = setInterval(next,4000); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  function restart(){ stop(); start(); }
+  document.getElementById("certNext").addEventListener("click", ()=>go(cur+1,true));
+  document.getElementById("certPrev").addEventListener("click", ()=>go(cur-1,true));
+  const carouselEl = document.getElementById("certCarousel");
+  carouselEl.addEventListener("mouseenter", stop);
+  carouselEl.addEventListener("mouseleave", start);
+  document.addEventListener("visibilitychange", ()=>document.hidden?stop():start());
+  render(); start();
+})();
+function openCertLightbox(src){ const lb=document.getElementById("certLightbox"); document.getElementById("certLbImg").src=src; lb.classList.add("open"); }
+function closeCertLightbox(){ const lb=document.getElementById("certLightbox"); lb.classList.remove("open"); document.getElementById("certLbImg").src=""; }
+document.getElementById("certLbClose").addEventListener("click", e=>{ e.stopPropagation(); closeCertLightbox(); });
+document.getElementById("certLightbox").addEventListener("click", e=>{ if(e.target===e.currentTarget) closeCertLightbox(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeCertLightbox(); });
+
+/* =================== 入场动画 reveal（依次淡入上移） =================== */
+(function(){
+  var els = document.querySelectorAll('.header, .body > .section');
+  [].forEach.call(els, function(el, i){
+    el.classList.add('reveal');
+    el.style.transitionDelay = (i * 0.09) + 's';
+  });
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    [].forEach.call(document.querySelectorAll('.reveal'), function(el){ el.classList.add('in'); });
+  }); });
+})();
+</script>
+</body>
+</html>
